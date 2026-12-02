@@ -1,97 +1,78 @@
-
 {% extends "rezerwacje/baza.html" %}
 
 {% block title %}Lista kaplic – Ostatnia Prosta{% endblock %}
 
 {% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Dostępność i harmonogram</p>
+    <h1 class="page-title">Lista kaplic</h1>
+    <p class="page-description">Sprawdź zajęte terminy i wybierz kaplicę odpowiednią do planowanej ceremonii.</p>
+</section>
 
-<h2>W01 – Lista kaplic i dostępność terminów</h2>
+<section class="filter-panel" aria-label="Filtr dostępności">
+    <form class="filter-form" method="GET" action="{{ url_for('rezerwacje.lista_kaplic') }}">
+        <div class="form-field">
+            <label for="data">Wybierz datę</label>
+            <input type="date" id="data" name="data" value="{{ wybrana_data }}" required>
+        </div>
+        <button type="submit">Sprawdź dostępność</button>
+    </form>
+</section>
 
-<form method="GET"
-      action="{{ url_for('rezerwacje.lista_kaplic') }}">
+<div class="section-heading-row">
+    <p class="eyebrow">Harmonogram na dzień</p>
+    <h2 class="section-title">{{ wybrana_data }}</h2>
+</div>
 
-    <label for="data">Wybierz datę:</label>
+{% if kaplice %}
+    <div class="kaplice-grid">
+        {% for kaplica in kaplice %}
+            {% set zajete = rezerwacje | selectattr("id_sali", "equalto", kaplica.id_sali) | list %}
+            <article class="kaplica-card">
+                <div class="kaplica-card__top">
+                    <div>
+                        <h3>{{ kaplica.nazwa }}</h3>
+                        <p class="kaplica-description">{{ kaplica.opis }}</p>
+                    </div>
+                    <span class="availability-label">
+                        <span class="availability-dot" aria-hidden="true"></span>
+                        {% if zajete %}Są rezerwacje{% else %}Brak rezerwacji{% endif %}
+                    </span>
+                </div>
 
-    <input
-        type="date"
-        id="data"
-        name="data"
-        value="{{ wybrana_data }}"
-        required
-    >
+                <p class="capacity">Pojemność: <strong>{{ kaplica.pojemnosc }} osób</strong></p>
 
-    <button type="submit">
-        Sprawdź dostępność
-    </button>
+                <div class="kaplica-schedule">
+                    <h4>Zajęte terminy</h4>
+                    {% if zajete %}
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Od</th><th>Do</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for r in zajete %}
+                                        <tr>
+                                            <td>{{ r.godzina_od }}</td>
+                                            <td>{{ r.godzina_do }}</td>
+                                            <td><span class="status-pill">Zajęta</span></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="empty-note">Brak rezerwacji – kaplica jest wolna w wybranym dniu.</p>
+                    {% endif %}
+                </div>
 
-</form>
-
-<h3>Kaplice – {{ wybrana_data }}</h3>
-
-{% for kaplica in kaplice %}
-
-    <section class="kaplica">
-
-        <h3>{{ kaplica.nazwa }}</h3>
-
-        <p>{{ kaplica.opis }}</p>
-
-        <p>
-            Pojemność: {{ kaplica.pojemnosc }} osób
-        </p>
-
-        <h4>Zajęte terminy:</h4>
-
-        {% set zajete = rezerwacje
-            | selectattr("id_sali", "equalto", kaplica.id_sali)
-            | list
-        %}
-
-        {% if zajete %}
-
-            <table>
-
-                <tr>
-                    <th>Od</th>
-                    <th>Do</th>
-                    <th>Status</th>
-                </tr>
-
-                {% for r in zajete %}
-
-                    <tr>
-                        <td>{{ r.godzina_od }}</td>
-                        <td>{{ r.godzina_do }}</td>
-                        <td class="status">Zajęta</td>
-                    </tr>
-
-                {% endfor %}
-
-            </table>
-
-        {% else %}
-
-            <p>Brak rezerwacji – kaplica jest wolna.</p>
-
-        {% endif %}
-
-        <a class="button"
-           href="{{ url_for(
-               'rezerwacje.nowa_rezerwacja',
-               id_sali=kaplica.id_sali,
-               data=wybrana_data
-           ) }}">
-            Zarezerwuj termin
-        </a>
-
-    </section>
-
-    <hr>
-
+                <div class="kaplica-card__action">
+                    <a class="button" href="{{ url_for('rezerwacje.nowa_rezerwacja', id_sali=kaplica.id_sali, data=wybrana_data) }}">Zarezerwuj termin</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
 {% else %}
-
-    <p>Brak aktywnych kaplic w systemie.</p>
-
-{% endfor %}
-
+    <div class="empty-state"><p>Brak aktywnych kaplic w systemie.</p></div>
+{% endif %}
 {% endblock %}
