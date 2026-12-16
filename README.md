@@ -96,7 +96,6 @@ Ostatnia_Prosta/
     ├── testy-v1.0.md
     ├── testy-v2.0.md
     ├── prompty-mvc-v1.0.md
-    ├── README.md
     └── decyzje/
         └── 0001-motyw-i-styl.md
 ```
