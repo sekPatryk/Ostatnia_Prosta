@@ -1,8 +1,32 @@
-# Wybór technologii – Ostatnia Prosta v1
+# Technologie – Ostatnia Prosta
 
-Do realizacji pierwszej wersji (v1) projektu „Ostatnia Prosta” wybraliśmy sprawdzony, lekki stos technologiczny, który umożliwia łatwe uruchomienie aplikacji lokalnie bez konieczności stosowania płatnych usług chmurowych.
+Projekt „Ostatnia Prosta” korzysta z lekkiego stosu technologicznego, który umożliwia lokalne uruchomienie aplikacji bez zewnętrznego serwera bazodanowego.
 
-* **Widoki (Frontend):** HTML5, CSS3, JavaScript – zapewniają prostą i responsywną strukturę formularzy oraz interfejs użytkownika zgodny ze szkicami.
-* **Serwer (Backend):** Python 3 + Flask – lekki i elastyczny mikroframework idealny do obsługi żądań HTTP, routingu oraz walidacji reguł biznesowych po stronie serwera.
-* **Baza danych:** SQLite (wbudowany moduł `sqlite3`) – bezserwerowa baza danych zapisująca stan w lokalnym pliku, co ułatwia testowanie i przenoszenie projektu między stacjami roboczymi członków zespołu.
-* **Kontrola wersji:** Git oraz GitHub – narzędzia do śledzenia historii zmian oraz wspólnej pracy obu osób nad kodem źródłowym.
+## Backend
+
+- **Python 3** – język implementacji.
+- **Flask** – aplikacja webowa, routing i obsługa żądań HTTP.
+- **Flask-WTF / CSRFProtect** – ochrona formularzy przed żądaniami CSRF.
+- **SQLite / `sqlite3`** – lokalna baza danych obsługiwana przez standardowy moduł Pythona.
+
+## Frontend
+
+- **HTML5 i Jinja2** – struktura stron i szablony serwerowe.
+- **CSS3** – style w `static/css/style.css`, w tym zmienne kolorystyczne dla obu motywów.
+- **JavaScript** – `static/js/theme.js` obsługuje przełączanie motywu i jego preferencje.
+- **SVG** – wektorowe logo w `static/img/logo.svg`.
+
+W v2.0 interfejs pozostaje oparty na natywnych technologiach przeglądarkowych, bez zewnętrznego frameworka frontendowego. Ręczny wybór motywu jasnego/ciemnego jest przechowywany w `localStorage`; gdy brak ręcznego wyboru, aplikacja respektuje `prefers-color-scheme`.
+
+## Baza danych
+
+Plik bazy danych znajduje się w `instance/ostatnia_prosta.db`. Obecny schemat zawiera tabele `uzytkownik`, `sala` i `rezerwacja`. Wersja v2.0 nie wprowadzała zmian w strukturze tych tabel.
+
+## Kontrola wersji
+
+- **Git** – lokalna kontrola wersji.
+- **GitHub** – zdalne repozytorium projektu.
+
+## Zakres wersji
+
+Funkcje rezerwacji F01–F03 stanowią aktualny zakres aplikacji. Panel administracyjny F04 oraz cyfrowe epitafium i kod QR F05 są planowane na v3.0; ich realizacja może wymagać rozszerzenia schematu bazy i mechanizmu uwierzytelniania.
